@@ -1,0 +1,10 @@
+import assert from "node:assert"
+import { test } from "node:test"
+import { InvalidRepositoryUrlError } from "@bin/md-url-map/git/errors/InvalidRepositoryUrlError.js"
+
+test("fromUrl names the raw URL", () => {
+  const error = InvalidRepositoryUrlError.fromUrl("not a url")
+
+  assert.strictEqual(error.name, "InvalidRepositoryUrlError")
+  assert.strictEqual(error.message, "Invalid repository URL: not a url")
+})

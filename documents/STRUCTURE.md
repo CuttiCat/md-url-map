@@ -1,0 +1,94 @@
+# @cutticat/md-url-map structure
+
+> File and directory organization of the `@cutticat/md-url-map` library.
+
+## Contents
+
+- [Overview](#overview)
+- [Root directory](#root-directory)
+- [Configuration](#configuration)
+
+## Overview
+
+ESM TypeScript library built with [tsdown](https://tsdown.dev/). Source in
+`lib/` and `bin/`, tests in `tests/lib/` and `tests/bin/` (mirroring those
+trees), output in `dist/`. The library bundle is platform-neutral (no Node
+builtins). The CLI bundle is Node-only.
+
+## Root directory
+
+- `md-url-map/`
+  - `lib/` — library source and public API
+    - `functions/`
+      - `mappers/`
+        - `transformers/`
+          - `internal/` — `repo-href.ts` joins a relative destination to the
+            Markdown file and `encodeRepoPath` percent-encodes path segments
+          - `to-base.ts` / `to-gitflic.ts` / `to-github.ts` / `to-gitlab.ts`
+        - `when.ts` — `when(predicate, mapper)`
+        - `index.ts`
+      - `predicates/` — `isAbsolute`, `isHash`, `isProtocolRelative`,
+        `isRelative`, `isRootRelative`
+      - `map.ts` — `map`
+      - `index.ts`
+    - `types.ts` — `HrefMapper`, `HrefPredicate`
+    - `index.ts` — public exports
+  - `bin/` — CLI scripts; not part of the library export
+    - `md-url-map/` — `md-url-map map` / `md-url-map pack`
+      - `index.ts` — `commander` entry
+      - `mapping.ts` — `mapBase`, `mapGit`, `createGitMapper`
+      - `commands/` — one file per subcommand
+        - `map.ts` — `md-url-map map`
+        - `pack.ts` — `md-url-map pack`
+      - `git/` — `.git` root, `package.json` `repository`, host identity
+        - `errors/` — `InvalidRepositoryUrlError`, `MalformedRepositoryUrlError`,
+          `UnknownGitHostError`
+        - `constants.ts` / `package.ts` / `parsing.ts` / `root.ts` / `types.ts`
+  - `tests/` — mirrors source: `tests/lib/` ↔ `lib/`, `tests/bin/` ↔ `bin/`
+    - `lib/`
+      - `functions/`
+        - `mappers/`
+        - `predicates/`
+        - `map.test.ts`
+      - `index.test.ts`
+    - `bin/`
+      - `md-url-map/`
+        - `commands/` — `map`, `pack`
+        - `git/` — `errors/`, `package`, `parsing`, `root`
+        - `mapping.test.ts`
+  - `documents/` — documentation
+  - `dist/` — build artifacts (generated, not committed)
+  - `package.json`
+  - `tsconfig.json`
+  - `tsconfig.build.json`
+  - `tsconfig.bin.json`
+  - `tsdown.config.ts`
+  - `biome.json`
+  - `gitflic-ci.yaml`
+  - `pnpm-workspace.yaml`
+  - `.markdownlint.json`
+  - `.editorconfig`
+  - `.gitignore`
+  - `.cursorignore`
+  - `.gitattributes`
+  - `.vscode/`
+    - `settings.json` — shared editor settings
+    - `extensions.json` — recommended VS Code / Cursor extensions
+  - `LICENSE.txt`
+  - `README.md`
+
+## Configuration
+
+- **tsconfig.json** — TypeScript for `lib/`, `bin/`, and `tests/`; path aliases
+  `@/*` → `./lib/*`, `@bin/*` → `./bin/*`
+- **tsconfig.build.json** — extends tsconfig, `lib/` only for production build
+- **tsconfig.bin.json** — `bin/` + `lib/` for CLI typecheck
+- **tsdown.config.ts** — `lib/index.ts` → `dist/` (neutral, `.d.ts`),
+  `bin/md-url-map/index.ts` → `dist/bin/md-url-map.mjs` (`platform: "node"`)
+- **package.json `bin`** — `md-url-map` → `./dist/bin/md-url-map.mjs`
+- **biome.json** — lint and format
+- **.markdownlint.json** — Markdown line length **100** (MD013); see
+  [STYLE_GUIDE.md](STYLE_GUIDE.md#markdown)
+- **.vscode/settings.json** — shared editor settings
+- **.vscode/extensions.json** — Biome + markdownlint recommendations
+- **gitflic-ci.yaml** — lint → test/build → publish on git tag
