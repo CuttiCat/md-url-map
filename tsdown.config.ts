@@ -3,7 +3,7 @@ import { defineConfig } from "tsdown"
 export default defineConfig([
   {
     entry: "./lib/index.ts",
-    format: ["esm"],
+    format: "esm",
     platform: "neutral",
     tsconfig: "./tsconfig.build.json",
     outDir: "./dist",
@@ -12,7 +12,7 @@ export default defineConfig([
   },
   {
     entry: { "md-url-map": "./bin/md-url-map/index.ts" },
-    format: ["esm"],
+    format: "esm",
     platform: "node",
     tsconfig: "./tsconfig.bin.json",
     outDir: "./dist/bin",
