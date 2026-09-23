@@ -2,6 +2,26 @@ import assert from "node:assert"
 import { test } from "node:test"
 import { map } from "@/functions/map.js"
 
+test("map reports inline images separately from links and definitions", () => {
+  const seen: string[] = []
+
+  map(
+    "![shot](./a.png)\n\n[doc](./a.md)\n\n[id]: ./b.png\n\n[![alt](./c.png)](./d.md)",
+    (href, type) => {
+      seen.push(`${type}:${href}`)
+      return href
+    }
+  )
+
+  assert.deepStrictEqual(seen, [
+    "image:./a.png",
+    "other:./a.md",
+    "other:./b.png",
+    "image:./c.png",
+    "other:./d.md",
+  ])
+})
+
 test("map maps relative, absolute, and hash destinations", () => {
   const input = [
     "See [structure](./documents/STRUCTURE.md) and ![shot](./shot.png).",

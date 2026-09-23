@@ -21,8 +21,11 @@ export type ToGitFlicOptions = {
 export const defaultGitflicOrigin = "https://gitflic.ru"
 
 /**
- * Maps a destination to a GitFlic blob URL
- * (`/project/{owner}/{project}/blob?branch={ref}&file={path}`).
+ * Maps a destination to a GitFlic blob or raw URL.
+ *
+ * Links and definitions use
+ * `/project/{owner}/{project}/blob?branch={ref}&file={path}`. Inline images
+ * use `/project/{owner}/{project}/blob/raw?branch={ref}&file={path}`.
  *
  * @param options - Host, ref, and the Markdown file path inside the repo.
  * @returns A mapper. Compose with {@link when} and {@link isRelative} so
@@ -37,10 +40,11 @@ export function toGitFlic({
 }: Readonly<ToGitFlicOptions>): HrefMapper {
   const host = origin.replace(/\/$/, "")
 
-  return href => {
+  return (href, type) => {
     const { pathFromRepoRoot, hash } = resolveRepoHref(file, href)
     const branch = encodeURIComponent(ref)
+    const resource = type === "image" ? "blob/raw" : "blob"
 
-    return `${host}/project/${encodeURIComponent(owner)}/${encodeURIComponent(project)}/blob?branch=${branch}&file=${encodeRepoPath(pathFromRepoRoot)}${hash}`
+    return `${host}/project/${encodeURIComponent(owner)}/${encodeURIComponent(project)}/${resource}?branch=${branch}&file=${encodeRepoPath(pathFromRepoRoot)}${hash}`
   }
 }

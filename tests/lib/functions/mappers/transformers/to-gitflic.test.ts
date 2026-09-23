@@ -43,11 +43,11 @@ test("toGitFlic resolves hrefs from a nested package README", () => {
   })
 
   assert.strictEqual(
-    mapper("../../documents/STRUCTURE.md"),
+    mapper("../../documents/STRUCTURE.md", "other"),
     "https://gitflic.ru/project/cutticat-npm/payload-monitor/blob?branch=main&file=documents/STRUCTURE.md"
   )
   assert.strictEqual(
-    mapper("./setup.md#install"),
+    mapper("./setup.md#install", "other"),
     "https://gitflic.ru/project/cutticat-npm/payload-monitor/blob?branch=main&file=packages/plugin/setup.md#install"
   )
 })
@@ -61,7 +61,7 @@ test("toGitFlic encodes & in the file query", () => {
   })
 
   assert.strictEqual(
-    mapper("./foo&bar.md"),
+    mapper("./foo&bar.md", "other"),
     "https://gitflic.ru/project/o/p/blob?branch=main&file=foo%26bar.md"
   )
 })
@@ -73,7 +73,7 @@ test("toGitFlic encodes # from a directory name in the file query", () => {
       project: "p",
       ref: "main",
       file: "packages/foo#bar/README.md",
-    })("./setup.md"),
+    })("./setup.md", "other"),
     "https://gitflic.ru/project/o/p/blob?branch=main&file=packages/foo%23bar/setup.md"
   )
 })
@@ -86,14 +86,24 @@ test("toGitFlic uses a custom origin and strips a trailing slash", () => {
       ref: "main",
       file: "README.md",
       origin: "https://gitflic.example.com/",
-    })("./a.md"),
+    })("./a.md", "other"),
     "https://gitflic.example.com/project/o/p/blob?branch=main&file=a.md"
   )
 })
 
 test("toGitFlic encodes a slash in the ref and a space in the file", () => {
   assert.strictEqual(
-    toGitFlic({ owner: "o", project: "p", ref: "feature/x", file: "README.md" })("./my file.md"),
+    toGitFlic({ owner: "o", project: "p", ref: "feature/x", file: "README.md" })(
+      "./my file.md",
+      "other"
+    ),
     "https://gitflic.ru/project/o/p/blob?branch=feature%2Fx&file=my%20file.md"
+  )
+})
+
+test("toGitFlic builds a raw URL for an inline image", () => {
+  assert.strictEqual(
+    toGitFlic({ owner: "o", project: "p", ref: "main", file: "README.md" })("./logo.png", "image"),
+    "https://gitflic.ru/project/o/p/blob/raw?branch=main&file=logo.png"
   )
 })

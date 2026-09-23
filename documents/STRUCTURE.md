@@ -31,7 +31,7 @@ builtins). The CLI bundle is Node-only.
         `isRelative`, `isRootRelative`
       - `map.ts` — `map`
       - `index.ts`
-    - `types.ts` — `HrefMapper`, `HrefPredicate`
+    - `types.ts` — `HrefType`, `HrefMapper`, `HrefPredicate`
     - `index.ts` — public exports
   - `bin/` — CLI scripts; not part of the library export
     - `md-url-map/` — `md-url-map map` / `md-url-map pack`

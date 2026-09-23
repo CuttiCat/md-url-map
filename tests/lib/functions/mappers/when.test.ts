@@ -10,21 +10,31 @@ test("when applies the mapper only if the predicate passes", () => {
     href => `MAP:${href}`
   )
 
-  assert.strictEqual(mapper("./a.md"), "MAP:./a.md")
-  assert.strictEqual(mapper("https://example.com"), "https://example.com")
+  assert.strictEqual(mapper("./a.md", "other"), "MAP:./a.md")
+  assert.strictEqual(mapper("https://example.com", "other"), "https://example.com")
 })
 
 test("when(isRelative) leaves hash and absolute hrefs unchanged", () => {
   const mapper = when(isRelative, href => `MAP:${href}`)
 
-  assert.strictEqual(mapper("./a.md"), "MAP:./a.md")
-  assert.strictEqual(mapper("#overview"), "#overview")
-  assert.strictEqual(mapper("https://example.com"), "https://example.com")
+  assert.strictEqual(mapper("./a.md", "other"), "MAP:./a.md")
+  assert.strictEqual(mapper("#overview", "other"), "#overview")
+  assert.strictEqual(mapper("https://example.com", "other"), "https://example.com")
 })
 
 test("when(isHash) maps only hash destinations", () => {
   const mapper = when(isHash, () => "#other")
 
-  assert.strictEqual(mapper("#overview"), "#other")
-  assert.strictEqual(mapper("./a.md"), "./a.md")
+  assert.strictEqual(mapper("#overview", "other"), "#other")
+  assert.strictEqual(mapper("./a.md", "other"), "./a.md")
+})
+
+test("when forwards the destination type", () => {
+  const mapper = when(
+    (href, type) => href.startsWith("./") && type === "image",
+    (href, type) => `${type}:${href}`
+  )
+
+  assert.strictEqual(mapper("./a.png", "image"), "image:./a.png")
+  assert.strictEqual(mapper("./a.md", "other"), "./a.md")
 })

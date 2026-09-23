@@ -1,5 +1,5 @@
 import { parse, postprocess, preprocess } from "micromark"
-import type { HrefMapper } from "../types.js"
+import type { HrefMapper, HrefType } from "../types.js"
 
 /**
  * Maps every Markdown destination through `mapHref`.
@@ -10,7 +10,8 @@ import type { HrefMapper } from "../types.js"
  *
  * @param markdown - Source Markdown text.
  * @param mapHref - Receives the destination (backslash escapes removed) and
- *   returns its replacement. Return the same string to leave it unchanged.
+ *   `"image"` or `"other"`, and returns its replacement. Return the same
+ *   string to leave it unchanged.
  * @returns A new Markdown string. Only destination spans change.
  */
 export function map(markdown: string, mapHref: HrefMapper): string {
@@ -26,17 +27,28 @@ export function map(markdown: string, mapHref: HrefMapper): string {
 
   function collectReplacements(source: string, rewrite: HrefMapper): Replacement[] {
     const replacements: Replacement[] = []
+    const open: string[] = []
 
     for (const [kind, token] of parseDestinations(source)) {
+      if (kind === "enter") {
+        open.push(token.type)
+        continue
+      }
+
       if (kind !== "exit") continue
+
+      open.pop()
+
       if (token.type !== "resourceDestination" && token.type !== "definitionDestination") continue
+
+      const type: HrefType = open.includes("image") ? "image" : "other"
 
       const start = token.start.offset
       const end = token.end.offset
       if (start == null || end == null) continue
 
       const href = decodeDestination(source.slice(start, end))
-      const next = rewrite(href)
+      const next = rewrite(href, type)
       if (next === href) continue
 
       replacements.push({ start, end, value: `<${next}>` })

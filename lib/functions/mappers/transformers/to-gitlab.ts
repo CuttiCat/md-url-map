@@ -19,8 +19,10 @@ export type ToGitLabOptions = {
 export const defaultGitlabOrigin = "https://gitlab.com"
 
 /**
- * Maps a destination to a GitLab blob URL
- * (`/{projectPath}/-/blob/{ref}/{path}`).
+ * Maps a destination to a GitLab blob or raw URL.
+ *
+ * Links and definitions use `/{projectPath}/-/blob/{ref}/{path}`. Inline
+ * images use `/{projectPath}/-/raw/{ref}/{path}`.
  *
  * @param options - Host, ref, and the Markdown file path inside the repo.
  * @returns A mapper. Compose with {@link when} and {@link isRelative} so
@@ -34,8 +36,10 @@ export function toGitLab({
 }: Readonly<ToGitLabOptions>): HrefMapper {
   const host = origin.replace(/\/$/, "")
 
-  return href => {
+  return (href, type) => {
     const { pathFromRepoRoot, hash } = resolveRepoHref(file, href)
-    return `${host}/${encodeRepoPath(projectPath)}/-/blob/${encodeURIComponent(ref)}/${encodeRepoPath(pathFromRepoRoot)}${hash}`
+    const resource = type === "image" ? "raw" : "blob"
+
+    return `${host}/${encodeRepoPath(projectPath)}/-/${resource}/${encodeURIComponent(ref)}/${encodeRepoPath(pathFromRepoRoot)}${hash}`
   }
 }

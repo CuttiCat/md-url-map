@@ -288,7 +288,7 @@ test("pack rewrites image destinations", async () => {
 
     assert.ok(
       (await readFile(path.join(root, "README.md"), "utf8")).includes(
-        "](<https://github.com/acme/app/blob/main/logo.png>)"
+        "](<https://github.com/acme/app/raw/main/logo.png>)"
       )
     )
   })

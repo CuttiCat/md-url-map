@@ -9,6 +9,8 @@ export type ToBaseOptions = {
 /**
  * Maps a destination with WHATWG `new URL(href, base)`.
  *
+ * The destination type is ignored.
+ *
  * @param options - Document URL used as the resolve base.
  * @returns A mapper. Compose with {@link when} and {@link isRelative} so
  *   hash and absolute URLs stay put.

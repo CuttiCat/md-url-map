@@ -33,7 +33,8 @@ test("createGitMapper uses GitHub blob URLs", () => {
     "README.md"
   )
 
-  assert.strictEqual(mapper("./a.md"), "https://github.com/acme/app/blob/main/a.md")
+  assert.strictEqual(mapper("./a.md", "other"), "https://github.com/acme/app/blob/main/a.md")
+  assert.strictEqual(mapper("./logo.png", "image"), "https://github.com/acme/app/raw/main/logo.png")
 })
 
 test("createGitMapper uses GitLab blob URLs", () => {
@@ -43,7 +44,10 @@ test("createGitMapper uses GitLab blob URLs", () => {
     "docs/guide.md"
   )
 
-  assert.strictEqual(mapper("../schema.md"), "https://gitlab.com/group/app/-/blob/v1.0.0/schema.md")
+  assert.strictEqual(
+    mapper("../schema.md", "other"),
+    "https://gitlab.com/group/app/-/blob/v1.0.0/schema.md"
+  )
 })
 
 test("createGitMapper passes a custom origin", () => {
@@ -59,7 +63,7 @@ test("createGitMapper passes a custom origin", () => {
   )
 
   assert.strictEqual(
-    mapper("./a.md"),
+    mapper("./a.md", "other"),
     "https://gitflic.example.com/project/o/p/blob?branch=main&file=a.md"
   )
 })
@@ -85,7 +89,7 @@ test("createGitMapper ignores a blank origin", () => {
     "README.md"
   )
 
-  assert.strictEqual(mapper("./a.md"), "https://github.com/acme/app/blob/main/a.md")
+  assert.strictEqual(mapper("./a.md", "other"), "https://github.com/acme/app/blob/main/a.md")
 })
 
 test("mapGit treats a scheme-less www href as a repo path", () => {

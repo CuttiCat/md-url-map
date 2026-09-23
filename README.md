@@ -1,7 +1,9 @@
 # @cutticat/md-url-map
 
 Rewrite URL destinations in Markdown through a mapper. Relative links stay in
-git; `pack` turns them into GitFlic, GitHub, or GitLab blob URLs for npm.
+git; `pack` turns them into GitFlic, GitHub, or GitLab URLs for npm. Inline
+images point at the raw file. Links and reference definitions stay on the blob
+page.
 
 ## Table of Contents
 
@@ -22,10 +24,12 @@ Replacements are written as `<url>`. Code spans, fences, and the rest of the
 file stay as they are.
 
 Compose with `when(isRelative, toGitFlic({ ... }))` so only file-relative
-hrefs (`./a.md`, `docs/a.md`) become blob URLs. Hash, `/rooted`, `//host`, and
-`https:` are left alone. Other predicates: `isAbsolute`, `isHash`,
-`isRootRelative`, `isProtocolRelative`. `toBase({ base })` resolves like a
-browser: `new URL(href, base)`.
+hrefs (`./a.md`, `docs/a.md`) are rewritten. A link becomes a blob URL. An
+inline image (`![alt](./logo.png)`) becomes a raw URL, which npmjs can
+display. Hash, `/rooted`, `//host`, and `https:` are left alone. Other
+predicates: `isAbsolute`, `isHash`, `isRootRelative`, `isProtocolRelative`.
+`toBase({ base })` resolves like a browser: `new URL(href, base)`. The
+destination type is ignored there.
 
 The `md-url-map` CLI is the same composition: `map` for one file (`--host` or
 `--base`), `pack` for a `prepack` hook that reads `package.json` `repository`
@@ -47,7 +51,8 @@ repository, `pnpm run md-url-map map …`.
 Rewrite relative destinations in one file. Default: stdout.
 
 Pass `--base` or `--host`, not both. `--base` resolves relative hrefs against
-a document URL (WHATWG `new URL(href, base)`). `--host` writes git blob URLs.
+a document URL (WHATWG `new URL(href, base)`). `--host` writes git blob URLs
+for links and raw URLs for inline images.
 
 `--file` is the Markdown path from the git root (inferred from `.git` when you
 pass a real path). Required when reading stdin with `--host`. Unused with
@@ -87,8 +92,14 @@ URL resolve is the README path from the git root (walks up to `.git`).
 GitFlic HTTPS is `/project/{owner}/{project}`; the SSH clone
 `git@gitflic.ru:owner/project` works too.
 
-Images are rewritten the same way as links. A `./logo.png` destination becomes
-a blob URL; npmjs will not display it as an image.
+An inline image becomes a raw URL on the same origin:
+
+- GitHub: `/{owner}/{repo}/raw/{ref}/{path}`
+- GitLab: `/{project}/-/raw/{ref}/{path}`
+- GitFlic: `/project/{owner}/{project}/blob/raw?branch={ref}&file={path}`
+
+A link to the same file stays a blob URL. So does a reference definition
+(`[id]: ./logo.png`): one definition is shared by links and images.
 
 Use from `prepack`. Restore the working tree in `postpack` yourself
 (`git checkout -- README.md`). This package does that for its own README.
@@ -151,8 +162,9 @@ map("[site](https://old.example)", href =>
 - `toGitFlic({ owner, project, ref, file, origin? })`
 - `toGitHub({ owner, repo, ref, file, origin? })`
 - `toGitLab({ projectPath, ref, file, origin? })`
-- `HrefMapper` — `(href: string) => string`
-- `HrefPredicate` — `(href: string) => boolean`
+- `HrefType` — `"image"` for `![alt](href)`, `"other"` for links and definitions
+- `HrefMapper` — `(href, type) => string`
+- `HrefPredicate` — `(href, type) => boolean`
 
 `file` is the Markdown path from the git root (`README.md`,
 `packages/plugin/README.md`).

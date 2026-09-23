@@ -25,14 +25,17 @@ test("map(md, when(isRelative, toBase)) rewrites relative docs and keeps hash an
 test("toBase resolves hrefs against the document URL", () => {
   const mapper = toBase({ base: "https://example.com/docs/README.md" })
 
-  assert.strictEqual(mapper("./a.md"), "https://example.com/docs/a.md")
-  assert.strictEqual(mapper("../schema.md"), "https://example.com/schema.md")
-  assert.strictEqual(mapper("./setup.md#install"), "https://example.com/docs/setup.md#install")
+  assert.strictEqual(mapper("./a.md", "other"), "https://example.com/docs/a.md")
+  assert.strictEqual(mapper("../schema.md", "other"), "https://example.com/schema.md")
+  assert.strictEqual(
+    mapper("./setup.md#install", "other"),
+    "https://example.com/docs/setup.md#install"
+  )
 })
 
 test("toBase accepts a URL instance", () => {
   assert.strictEqual(
-    toBase({ base: new URL("https://example.com/docs/README.md") })("./a.md"),
+    toBase({ base: new URL("https://example.com/docs/README.md") })("./a.md", "other"),
     "https://example.com/docs/a.md"
   )
 })
@@ -43,7 +46,7 @@ test("toBase throws TypeError on an invalid base", () => {
 
 test("toBase without when() resolves a hash against the document URL", () => {
   assert.strictEqual(
-    toBase({ base: "https://example.com/docs/README.md" })("#overview"),
+    toBase({ base: "https://example.com/docs/README.md" })("#overview", "other"),
     "https://example.com/docs/README.md#overview"
   )
 })
