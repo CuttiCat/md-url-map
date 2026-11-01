@@ -40,7 +40,7 @@
     "test:coverage": "tsx --test --experimental-test-coverage \"./tests/**/*.test.ts\""
   },
   "dependencies": {
-    "@cutticat/fs-extras": "^2.0.3",
+    "@cutticat/fs-extras": "^3.0.1",
     "@cutticat/text": "^1.1.0",
     "@cutticat/types": "^1.8.0",
     "commander": "^15.0.0",

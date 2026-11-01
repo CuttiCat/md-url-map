@@ -2,12 +2,12 @@ import assert from "node:assert"
 import { readFile } from "node:fs/promises"
 import path from "node:path"
 import { test } from "node:test"
-import { createTestTree, withTempDir } from "@cutticat/fs-extras"
+import { createFileTree, withTempDir } from "@cutticat/fs-extras"
 import { map } from "@bin/md-url-map/commands/map.js"
 
 test("map writes --output and infers --file from the git root", async () => {
   await withTempDir(async root => {
-    await createTestTree(root, {
+    await createFileTree(root, {
       ".git": {},
       "README.md": "[doc](./a.md)\n",
     })
@@ -35,7 +35,7 @@ test("map writes --output and infers --file from the git root", async () => {
 
 test("map --in-place overwrites the input", async () => {
   await withTempDir(async root => {
-    await createTestTree(root, {
+    await createFileTree(root, {
       ".git": {},
       "README.md": "[doc](./a.md)\n",
     })
@@ -73,7 +73,7 @@ test("map rejects --in-place together with --output", async () => {
 
 test("map --base rewrites relative hrefs without git", async () => {
   await withTempDir(async root => {
-    await createTestTree(root, {
+    await createFileTree(root, {
       "README.md": "[doc](./a.md)\n",
     })
 
@@ -110,7 +110,7 @@ test("map rejects when neither --host nor --base is set", async () => {
 
 test("map throws on an absolute path without git when --file is omitted", async () => {
   await withTempDir(async root => {
-    await createTestTree(root, { "README.md": "[doc](./a.md)\n" })
+    await createFileTree(root, { "README.md": "[doc](./a.md)\n" })
     await assert.rejects(
       () =>
         map(path.join(root, "README.md"), {
@@ -126,7 +126,7 @@ test("map throws on an absolute path without git when --file is omitted", async 
 
 test("map --base --in-place overwrites the input without git", async () => {
   await withTempDir(async root => {
-    await createTestTree(root, { "README.md": "[doc](./a.md)\n" })
+    await createFileTree(root, { "README.md": "[doc](./a.md)\n" })
     const input = path.join(root, "README.md")
 
     await map(input, {
@@ -140,7 +140,7 @@ test("map --base --in-place overwrites the input without git", async () => {
 
 test("map honors --file over git inference", async () => {
   await withTempDir(async root => {
-    await createTestTree(root, {
+    await createFileTree(root, {
       ".git": {},
       "README.md": "[doc](./a.md)\n",
     })
@@ -160,7 +160,7 @@ test("map honors --file over git inference", async () => {
 
 test("map requires host-specific flags", async () => {
   await withTempDir(async root => {
-    await createTestTree(root, { "README.md": "[doc](./a.md)\n" })
+    await createFileTree(root, { "README.md": "[doc](./a.md)\n" })
     const input = path.join(root, "README.md")
 
     await assert.rejects(
@@ -210,7 +210,7 @@ test("map requires --file when reading stdin in --host mode", async () => {
 
 test("map --host gitlab writes blob URLs and defaults ref to main", async () => {
   await withTempDir(async root => {
-    await createTestTree(root, {
+    await createFileTree(root, {
       ".git": {},
       "README.md": "[doc](./a.md)\n",
     })
@@ -228,7 +228,7 @@ test("map --host gitlab writes blob URLs and defaults ref to main", async () => 
 test("map --in-place is a no-op when nothing changes", async () => {
   await withTempDir(async root => {
     const source = "[site](https://example.com)\n"
-    await createTestTree(root, {
+    await createFileTree(root, {
       ".git": {},
       "README.md": source,
     })

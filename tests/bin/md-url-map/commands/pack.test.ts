@@ -2,12 +2,12 @@ import assert from "node:assert"
 import { readFile } from "node:fs/promises"
 import path from "node:path"
 import { test } from "node:test"
-import { createTestTree, withTempDir } from "@cutticat/fs-extras"
+import { createFileTree, withTempDir } from "@cutticat/fs-extras"
 import { pack } from "@bin/md-url-map/commands/pack.js"
 
 test("pack rewrites README.md from package.json repository", async () => {
   await withTempDir(async root => {
-    await createTestTree(root, {
+    await createFileTree(root, {
       ".git": {},
       "package.json": JSON.stringify({
         name: "demo",
@@ -39,7 +39,7 @@ test("pack rewrites README.md from package.json repository", async () => {
 test("pack resolves nested package README paths from the git root", async () => {
   await withTempDir(async root => {
     const pkgDir = path.join(root, "packages", "plugin")
-    await createTestTree(root, {
+    await createFileTree(root, {
       ".git": {},
       packages: {
         plugin: {
@@ -70,7 +70,7 @@ test("pack resolves nested package README paths from the git root", async () => 
 test("pack is a no-op when there are no relative destinations", async () => {
   await withTempDir(async root => {
     const source = "[site](https://example.com)\n"
-    await createTestTree(root, {
+    await createFileTree(root, {
       ".git": {},
       "package.json": JSON.stringify({
         repository: { url: "https://github.com/acme/app.git" },
@@ -94,7 +94,7 @@ test("pack is a no-op when there are no relative destinations", async () => {
 
 test("pack rewrites README.md from a git+ssh repository URL", async () => {
   await withTempDir(async root => {
-    await createTestTree(root, {
+    await createFileTree(root, {
       ".git": {},
       "package.json": JSON.stringify({
         repository: { type: "git", url: "git+ssh://git@github.com/acme/app.git" },
@@ -121,7 +121,7 @@ test("pack rewrites README.md from a git+ssh repository URL", async () => {
 
 test("pack throws without package.json repository", async () => {
   await withTempDir(async root => {
-    await createTestTree(root, {
+    await createFileTree(root, {
       "package.json": JSON.stringify({ name: "demo" }),
     })
     await assert.rejects(
@@ -141,7 +141,7 @@ test("pack throws without package.json repository", async () => {
 
 test("pack throws without a git root when --file is omitted", async () => {
   await withTempDir(async root => {
-    await createTestTree(root, {
+    await createFileTree(root, {
       "package.json": JSON.stringify({
         repository: { url: "https://github.com/acme/app.git" },
       }),
@@ -164,7 +164,7 @@ test("pack throws without a git root when --file is omitted", async () => {
 
 test("pack uses --file when there is no git root", async () => {
   await withTempDir(async root => {
-    await createTestTree(root, {
+    await createFileTree(root, {
       "package.json": JSON.stringify({
         repository: { url: "https://github.com/acme/app.git" },
       }),
@@ -191,7 +191,7 @@ test("pack uses --file when there is no git root", async () => {
 
 test("pack honors --host and --origin on an unknown hostname", async () => {
   await withTempDir(async root => {
-    await createTestTree(root, {
+    await createFileTree(root, {
       ".git": {},
       "package.json": JSON.stringify({
         repository: { url: "https://git.example.com/acme/app" },
@@ -218,7 +218,7 @@ test("pack honors --host and --origin on an unknown hostname", async () => {
 
 test("pack rewrites a GitFlic SSH clone URL without /project/", async () => {
   await withTempDir(async root => {
-    await createTestTree(root, {
+    await createFileTree(root, {
       ".git": {},
       "package.json": JSON.stringify({
         repository: "git@gitflic.ru:cutticat-npm/uuids.git",
@@ -245,7 +245,7 @@ test("pack rewrites a GitFlic SSH clone URL without /project/", async () => {
 
 test("pack throws when README is missing", async () => {
   await withTempDir(async root => {
-    await createTestTree(root, {
+    await createFileTree(root, {
       ".git": {},
       "package.json": JSON.stringify({
         repository: { url: "https://github.com/acme/app.git" },
@@ -269,7 +269,7 @@ test("pack throws when README is missing", async () => {
 
 test("pack rewrites image destinations", async () => {
   await withTempDir(async root => {
-    await createTestTree(root, {
+    await createFileTree(root, {
       ".git": {},
       "package.json": JSON.stringify({
         repository: { url: "https://github.com/acme/app.git" },
@@ -296,7 +296,7 @@ test("pack rewrites image destinations", async () => {
 
 test("pack throws without package.json", async () => {
   await withTempDir(async root => {
-    await createTestTree(root, {
+    await createFileTree(root, {
       ".git": {},
       "README.md": "[doc](./a.md)\n",
     })
@@ -318,7 +318,7 @@ test("pack throws without package.json", async () => {
 
 test("pack --readme rewrites a non-default README path", async () => {
   await withTempDir(async root => {
-    await createTestTree(root, {
+    await createFileTree(root, {
       ".git": {},
       "package.json": JSON.stringify({
         repository: { url: "https://github.com/acme/app.git" },
@@ -346,7 +346,7 @@ test("pack --readme rewrites a non-default README path", async () => {
 
 test("pack rewrites a GitLab repository URL", async () => {
   await withTempDir(async root => {
-    await createTestTree(root, {
+    await createFileTree(root, {
       ".git": {},
       "package.json": JSON.stringify({
         repository: { url: "https://gitlab.com/group/app.git" },
