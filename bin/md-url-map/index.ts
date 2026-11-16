@@ -4,6 +4,7 @@ import { Command, CommanderError, Option } from "commander"
 import type { FullyUndefinable } from "@cutticat/types"
 import { map, type MapOptions } from "./commands/map.ts"
 import { pack, type PackOptions } from "./commands/pack.ts"
+import { restore, type RestoreOptions } from "./commands/restore.ts"
 import { gitHosts } from "./git/index.ts"
 
 // Types
@@ -11,6 +12,12 @@ import { gitHosts } from "./git/index.ts"
 type PackCliOptions = PackOptions &
   FullyUndefinable<{
     /** Do not print the rewritten path. */
+    quiet: boolean
+  }>
+
+type RestoreCliOptions = RestoreOptions &
+  FullyUndefinable<{
+    /** Do not print the restored path. */
     quiet: boolean
   }>
 
@@ -28,12 +35,13 @@ const outputOption = new Option("-o, --output <file>", "Write to a file instead 
 const ownerOption = new Option("--owner <owner>", "GitFlic / GitHub owner")
 const packHostOption = new Option("--host <host>", "Force git host").choices(gitHosts)
 const packOriginOption = new Option("--origin <url>", "Override origin from the repository URL")
+const packQuietOption = new Option("-q, --quiet", "Do not print the rewritten path")
 const projectOption = new Option("--project <project>", "GitFlic project slug")
 const projectPathOption = new Option("--project-path <path>", "GitLab group/project path")
-const quietOption = new Option("-q, --quiet", "Do not print the rewritten path")
 const readmeOption = new Option("--readme <path>", "README path relative to the package")
 const refOption = new Option("--ref <ref>", "Git ref").default("main")
 const repoOption = new Option("--repo <repo>", "GitHub repository name")
+const restoreQuietOption = new Option("-q, --quiet", "Do not print the restored path")
 
 // Entry point
 
@@ -73,17 +81,28 @@ async function main() {
 
   program
     .command("pack")
-    .description("Rewrite README.md from package.json repository (in place)")
+    .description("Rewrite README.md from package.json repository, keeping .README.md.orig")
     .addOption(directoryOption)
     .addOption(readmeOption)
     .addOption(refOption)
     .addOption(fileOption)
     .addOption(packOriginOption)
     .addOption(packHostOption)
-    .addOption(quietOption)
+    .addOption(packQuietOption)
     .action(async (opts: Readonly<PackCliOptions>) => {
       const result = await pack(opts)
       if (result.changed && opts.quiet !== true) console.info(result.readmePath)
+    })
+
+  program
+    .command("restore")
+    .description("Move .README.md.orig left by pack back over README.md (no-op without it)")
+    .addOption(directoryOption)
+    .addOption(readmeOption)
+    .addOption(restoreQuietOption)
+    .action(async (opts: Readonly<RestoreCliOptions>) => {
+      const result = await restore(opts)
+      if (result.restored && opts.quiet !== true) console.info(result.readmePath)
     })
 
   await program.parseAsync()

@@ -36,7 +36,7 @@
     "format:check": "biome format .",
     "build": "tsc -p ./tsconfig.build.json && tsc -p ./tsconfig.bin.json && tsdown",
     "prepack": "pnpm run md-url-map pack",
-    "postpack": "git checkout -- README.md",
+    "postpack": "pnpm run md-url-map restore",
     "md-url-map": "node ./bin/md-url-map/index.ts",
     "test": "node --test \"./tests/**/*.test.ts\"",
     "test:watch": "node --test --watch \"./tests/**/*.test.ts\"",

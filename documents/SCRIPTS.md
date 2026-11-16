@@ -44,11 +44,13 @@ pnpm run md-url-map map README.md --host gitflic --owner cutticat-npm --project 
 **Description**: Runs the CLI from source (development) on Node.js native type stripping
 **Command**: `node ./bin/md-url-map/index.ts`
 
-`prepack` runs `md-url-map pack`. `postpack` restores `README.md`.
+`prepack` runs `md-url-map pack`, which saves the original as `.README.md.orig` and rewrites
+`README.md`. `postpack` runs `md-url-map restore` and moves the backup back, uncommitted edits
+included.
 
-Commit README edits before packing: `postpack` restores the file from git and drops uncommitted
-changes. `pnpm pack --dry-run` runs `prepack` but not `postpack` and leaves the rewritten links
-in the working tree.
+`pnpm pack --dry-run` runs `prepack` but not `postpack` and leaves the rewritten links and the
+backup in the working tree. Run `pnpm run md-url-map restore` afterwards; until then, the next
+`pack` refuses to run.
 
 ## Testing
 

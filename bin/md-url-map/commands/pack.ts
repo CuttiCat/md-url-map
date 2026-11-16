@@ -1,4 +1,5 @@
-import { readFile, writeFile } from "node:fs/promises"
+import { constants } from "node:fs"
+import { copyFile, readFile, rename, rm, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { canAccess, readJsonFile } from "@cutticat/fs-extras"
 import { trim } from "@cutticat/text"
@@ -10,6 +11,7 @@ import {
   type GitHostKind,
 } from "../git/index.ts"
 import { mapGit } from "../mapping.ts"
+import { readmeBackupPath, resolveReadmePath } from "../readme.ts"
 
 /** CLI options for `md-url-map pack`. */
 export type PackOptions = {
@@ -41,12 +43,22 @@ export type PackResult = {
 /**
  * Rewrites `README.md` in a package using `package.json` `repository`.
  *
+ * Before writing a changed README, copies the original to `.README.md.orig`,
+ * then replaces the README atomically. `restore` moves the copy back. When
+ * nothing changes, writes nothing.
+ *
  * @param options - Package directory and optional overrides.
  * @returns The README path, the git-root-relative Markdown path, and whether
  *   anything changed.
+ * @throws When a backup from a previous `pack` already exists; nothing is
+ *   written then.
  */
 export async function pack(options: Readonly<PackOptions>): Promise<PackResult> {
   const directory = path.resolve(options.directory)
+  const readmePath = resolveReadmePath(directory, options.readme)
+  const backupPath = readmeBackupPath(readmePath)
+  if (await canAccess(backupPath)) throw staleBackupError(backupPath)
+
   const pkgPath = path.join(directory, "package.json")
   const pkg = await readPackageJson(pkgPath)
   const repoUrl = repositoryUrlFromPackage(pkg)
@@ -56,7 +68,6 @@ export async function pack(options: Readonly<PackOptions>): Promise<PackResult> 
   const origin = trim(options.origin, true)
   if (origin != null) target = { ...target, origin }
 
-  const readmePath = path.resolve(directory, options.readme ?? "README.md")
   const source = await readReadme(readmePath)
   const file = options.file ?? (await pathFromGitRoot(readmePath))
   if (file == null)
@@ -67,9 +78,34 @@ export async function pack(options: Readonly<PackOptions>): Promise<PackResult> 
   const next = mapGit(source, target, options.ref, file)
   const changed = next !== source
 
-  if (changed) await writeFile(readmePath, next)
+  if (changed) await writeWithBackup(readmePath, backupPath, next)
 
   return { readmePath, file, changed }
+}
+
+async function writeWithBackup(
+  readmePath: string,
+  backupPath: string,
+  next: string
+): Promise<void> {
+  await copyFile(readmePath, backupPath, constants.COPYFILE_EXCL)
+  const tempPath = `${readmePath}.${process.pid}.tmp`
+
+  try {
+    await writeFile(tempPath, next)
+    await rename(tempPath, readmePath)
+  } catch (error) {
+    await rm(tempPath, { force: true })
+    await rm(backupPath, { force: true })
+    throw error
+  }
+}
+
+function staleBackupError(backupPath: string): Error {
+  return new Error(
+    `README backup already exists: ${backupPath}. A previous pack was not restored; ` +
+      "run md-url-map restore with the same --directory and --readme first"
+  )
 }
 
 async function readPackageJson(pkgPath: string): Promise<unknown> {

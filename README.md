@@ -33,7 +33,8 @@ destination type is ignored there.
 
 The `md-url-map` CLI is the same composition: `map` for one file (`--host` or
 `--base`), `pack` for a `prepack` hook that reads `package.json` `repository`
-and rewrites `README.md`.
+and rewrites `README.md`, `restore` for the `postpack` hook that puts the
+original back.
 
 ## Installation
 
@@ -101,8 +102,26 @@ An inline image becomes a raw URL on the same origin:
 A link to the same file stays a blob URL. So does a reference definition
 (`[id]: ./logo.png`): one definition is shared by links and images.
 
-Use from `prepack`. Restore the working tree in `postpack` yourself
-(`git checkout -- README.md`). This package does that for its own README.
+Use it as a pair of hooks:
+
+```json
+{
+  "scripts": {
+    "prepack": "md-url-map pack",
+    "postpack": "md-url-map restore"
+  }
+}
+```
+
+Before writing a changed README, `pack` copies the original to
+`.README.md.orig` next to it, then replaces the README atomically. When no
+destination changes, it writes nothing. npm and pnpm leave `*.orig` out of the
+tarball, so the backup is not published.
+
+If the backup already exists, `pack` stops with an error and touches nothing:
+the previous pack was not restored. This happens after `pnpm pack --dry-run`,
+which runs `prepack` but not `postpack`, or after a crash. Run
+`md-url-map restore` and pack again.
 
 ```bash
 md-url-map pack
@@ -118,6 +137,24 @@ md-url-map pack -C ./packages/plugin --ref main
 | `--origin` | Override origin from the repository URL |
 | `--host` | Force `gitflic`, `github`, or `gitlab` when the host is unknown |
 | `-q, --quiet` | Do not print the rewritten path |
+
+### `restore`
+
+Move `.README.md.orig` back over the README, byte for byte, uncommitted edits
+included. Without a backup, does nothing and exits with 0, so it is safe in
+`postpack` even when `pack` changed nothing. Takes the same `-C` and `--readme`
+as `pack`.
+
+```bash
+md-url-map restore
+md-url-map restore -C ./packages/plugin
+```
+
+| Flag | Meaning |
+| --- | --- |
+| `-C, --directory` | Package directory (default `.`) |
+| `--readme` | README path relative to the package (default `README.md`) |
+| `-q, --quiet` | Do not print the restored path |
 
 ## Quick start
 

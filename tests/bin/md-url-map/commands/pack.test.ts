@@ -2,7 +2,7 @@ import assert from "node:assert"
 import { readFile } from "node:fs/promises"
 import path from "node:path"
 import { test } from "node:test"
-import { createFileTree, withTempDir } from "@cutticat/fs-extras"
+import { canAccess, createFileTree, withTempDir } from "@cutticat/fs-extras"
 import { pack } from "#bin/md-url-map/commands/pack.ts"
 
 test("pack rewrites README.md from package.json repository", async () => {
@@ -368,5 +368,112 @@ test("pack rewrites a GitLab repository URL", async () => {
         "](<https://gitlab.com/group/app/-/blob/main/a.md>)"
       )
     )
+  })
+})
+
+test("pack saves the original README to .README.md.orig before rewriting", async () => {
+  await withTempDir(async root => {
+    const source = "# Demo\r\n\n[doc](./a.md) — draft\n"
+    await createFileTree(root, {
+      ".git": {},
+      "package.json": JSON.stringify({
+        repository: { url: "https://github.com/acme/app.git" },
+      }),
+      "README.md": source,
+    })
+
+    const result = await pack({
+      directory: root,
+      ref: "main",
+      origin: undefined,
+      file: undefined,
+      readme: undefined,
+      host: undefined,
+    })
+
+    assert.strictEqual(result.changed, true)
+    assert.strictEqual(await readFile(path.join(root, ".README.md.orig"), "utf8"), source)
+    assert.notStrictEqual(await readFile(path.join(root, "README.md"), "utf8"), source)
+  })
+})
+
+test("pack writes no backup when nothing changes", async () => {
+  await withTempDir(async root => {
+    await createFileTree(root, {
+      ".git": {},
+      "package.json": JSON.stringify({
+        repository: { url: "https://github.com/acme/app.git" },
+      }),
+      "README.md": "[site](https://example.com)\n",
+    })
+
+    const result = await pack({
+      directory: root,
+      ref: "main",
+      origin: undefined,
+      file: undefined,
+      readme: undefined,
+      host: undefined,
+    })
+
+    assert.strictEqual(result.changed, false)
+    assert.strictEqual(await canAccess(path.join(root, ".README.md.orig")), false)
+  })
+})
+
+test("pack refuses and changes nothing when a backup already exists", async () => {
+  await withTempDir(async root => {
+    const readme = "[doc](./a.md)\n"
+    const stale = "stale backup\n"
+    await createFileTree(root, {
+      ".git": {},
+      "package.json": JSON.stringify({
+        repository: { url: "https://github.com/acme/app.git" },
+      }),
+      "README.md": readme,
+      ".README.md.orig": stale,
+    })
+
+    await assert.rejects(
+      () =>
+        pack({
+          directory: root,
+          ref: "main",
+          origin: undefined,
+          file: undefined,
+          readme: undefined,
+          host: undefined,
+        }),
+      /README backup already exists: .*\.README\.md\.orig.*run md-url-map restore/
+    )
+
+    assert.strictEqual(await readFile(path.join(root, "README.md"), "utf8"), readme)
+    assert.strictEqual(await readFile(path.join(root, ".README.md.orig"), "utf8"), stale)
+  })
+})
+
+test("pack refuses a second run until the first one is restored", async () => {
+  await withTempDir(async root => {
+    await createFileTree(root, {
+      ".git": {},
+      "package.json": JSON.stringify({
+        repository: { url: "https://github.com/acme/app.git" },
+      }),
+      "README.md": "[doc](./a.md)\n",
+    })
+    const options = {
+      directory: root,
+      ref: "main",
+      origin: undefined,
+      file: undefined,
+      readme: undefined,
+      host: undefined,
+    }
+
+    await pack(options)
+    const packed = await readFile(path.join(root, "README.md"), "utf8")
+
+    await assert.rejects(() => pack(options), /run md-url-map restore/)
+    assert.strictEqual(await readFile(path.join(root, "README.md"), "utf8"), packed)
   })
 })

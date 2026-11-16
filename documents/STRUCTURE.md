@@ -34,12 +34,14 @@ builtins). The CLI bundle is Node-only.
     - `types.ts` — `HrefType`, `HrefMapper`, `HrefPredicate`
     - `index.ts` — public exports
   - `bin/` — CLI scripts; not part of the library export
-    - `md-url-map/` — `md-url-map map` / `md-url-map pack`
+    - `md-url-map/` — `md-url-map map` / `pack` / `restore`
       - `index.ts` — `commander` entry
       - `mapping.ts` — `mapBase`, `mapGit`, `createGitMapper`
+      - `readme.ts` — README path in a package and its `.README.md.orig` backup path
       - `commands/` — one file per subcommand
         - `map.ts` — `md-url-map map`
         - `pack.ts` — `md-url-map pack`
+        - `restore.ts` — `md-url-map restore`
       - `git/` — `.git` root, `package.json` `repository`, host identity
         - `errors/` — `InvalidRepositoryUrlError`, `MalformedRepositoryUrlError`,
           `UnknownGitHostError`
@@ -53,9 +55,10 @@ builtins). The CLI bundle is Node-only.
       - `index.test.ts`
     - `bin/`
       - `md-url-map/`
-        - `commands/` — `map`, `pack`
+        - `commands/` — `map`, `pack`, `restore`
         - `git/` — `errors/`, `package`, `parsing`, `root`
         - `mapping.test.ts`
+        - `readme.test.ts`
   - `documents/` — documentation
   - `dist/` — build artifacts (generated, not committed)
   - `package.json`
