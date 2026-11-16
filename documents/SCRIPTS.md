@@ -64,8 +64,9 @@ through subpath imports, which `package.json` maps: `#/*` → `./lib/*` (`#/inde
 pnpm run test
 ```
 
-**Description**: Runs tests  
-**Command**: `node --test "./tests/**/*.test.ts"`
+**Description**: Type-checks `lib/` and `tests/`, then runs the tests. Type stripping does not
+check types, so compile-time tests (`export type …Cases`) only run through this `tsc` step  
+**Command**: `tsc && node --test "./tests/**/*.test.ts"`
 
 ### `test:watch`
 
