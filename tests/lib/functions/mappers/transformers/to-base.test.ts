@@ -1,9 +1,9 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { map } from "@/functions/map.js"
-import { toBase } from "@/functions/mappers/transformers/to-base.js"
-import { when } from "@/functions/mappers/when.js"
-import { isRelative } from "@/functions/predicates/is-relative.js"
+import { map } from "#/functions/map.ts"
+import { toBase } from "#/functions/mappers/transformers/to-base.ts"
+import { when } from "#/functions/mappers/when.ts"
+import { isRelative } from "#/functions/predicates/is-relative.ts"
 
 test("map(md, when(isRelative, toBase)) rewrites relative docs and keeps hash and https", () => {
   const markdown = [

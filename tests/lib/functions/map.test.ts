@@ -1,6 +1,6 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { map } from "@/functions/map.js"
+import { map } from "#/functions/map.ts"
 
 test("map reports inline images separately from links and definitions", () => {
   const seen: string[] = []

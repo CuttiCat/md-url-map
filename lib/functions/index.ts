@@ -1,4 +1,4 @@
-export * from "./mappers/index.js"
-export * from "./predicates/index.js"
+export * from "./mappers/index.ts"
+export * from "./predicates/index.ts"
 
-export * from "./map.js"
+export * from "./map.ts"

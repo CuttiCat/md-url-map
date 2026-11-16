@@ -1,7 +1,7 @@
-export * from "./errors/index.js"
+export * from "./errors/index.ts"
 
-export * from "./constants.js"
-export * from "./package.js"
-export * from "./parsing.js"
-export * from "./root.js"
-export * from "./types.js"
+export * from "./constants.ts"
+export * from "./package.ts"
+export * from "./parsing.ts"
+export * from "./root.ts"
+export * from "./types.ts"

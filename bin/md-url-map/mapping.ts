@@ -8,8 +8,8 @@ import {
   toGitLab,
   when,
   type HrefMapper,
-} from "@/index.js"
-import { UnknownGitHostError, type GitHost } from "./git/index.js"
+} from "#/index.ts"
+import { UnknownGitHostError, type GitHost } from "./git/index.ts"
 
 /**
  * Rewrites relative Markdown destinations against a document URL.

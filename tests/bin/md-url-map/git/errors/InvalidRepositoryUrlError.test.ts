@@ -1,6 +1,6 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { InvalidRepositoryUrlError } from "@bin/md-url-map/git/errors/InvalidRepositoryUrlError.js"
+import { InvalidRepositoryUrlError } from "#bin/md-url-map/git/errors/InvalidRepositoryUrlError.ts"
 
 test("fromUrl names the raw URL", () => {
   const error = InvalidRepositoryUrlError.fromUrl("not a url")

@@ -1,8 +1,8 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { when } from "@/functions/mappers/when.js"
-import { isHash } from "@/functions/predicates/is-hash.js"
-import { isRelative } from "@/functions/predicates/is-relative.js"
+import { when } from "#/functions/mappers/when.ts"
+import { isHash } from "#/functions/predicates/is-hash.ts"
+import { isRelative } from "#/functions/predicates/is-relative.ts"
 
 test("when applies the mapper only if the predicate passes", () => {
   const mapper = when(

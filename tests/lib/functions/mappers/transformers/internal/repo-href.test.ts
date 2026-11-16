@@ -3,7 +3,7 @@ import { test } from "node:test"
 import {
   encodeRepoPath,
   resolveRepoHref,
-} from "@/functions/mappers/transformers/internal/repo-href.js"
+} from "#/functions/mappers/transformers/internal/repo-href.ts"
 
 test("resolveRepoHref joins a sibling path and keeps the hash", () => {
   assert.deepStrictEqual(resolveRepoHref("packages/plugin/README.md", "./setup.md#install"), {

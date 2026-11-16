@@ -1,3 +1,3 @@
-export * from "./InvalidRepositoryUrlError.js"
-export * from "./MalformedRepositoryUrlError.js"
-export * from "./UnknownGitHostError.js"
+export * from "./InvalidRepositoryUrlError.ts"
+export * from "./MalformedRepositoryUrlError.ts"
+export * from "./UnknownGitHostError.ts"

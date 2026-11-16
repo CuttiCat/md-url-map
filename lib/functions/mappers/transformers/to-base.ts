@@ -1,4 +1,4 @@
-import type { HrefMapper } from "@/types.js"
+import type { HrefMapper } from "#/types.ts"
 
 /** Options for {@link toBase}. */
 export type ToBaseOptions = {

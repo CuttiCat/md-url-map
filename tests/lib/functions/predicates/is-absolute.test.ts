@@ -1,6 +1,6 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { isAbsolute } from "@/functions/predicates/is-absolute.js"
+import { isAbsolute } from "#/functions/predicates/is-absolute.ts"
 
 test("isAbsolute accepts scheme URLs", () => {
   assert.strictEqual(isAbsolute("https://example.com/a.md"), true)

@@ -1,7 +1,7 @@
-import { isAbsolute } from "./is-absolute.js"
-import { isHash } from "./is-hash.js"
-import { isProtocolRelative } from "./is-protocol-relative.js"
-import { isRootRelative } from "./is-root-relative.js"
+import { isAbsolute } from "./is-absolute.ts"
+import { isHash } from "./is-hash.ts"
+import { isProtocolRelative } from "./is-protocol-relative.ts"
+import { isRootRelative } from "./is-root-relative.ts"
 
 /**
  * File-relative destinations: `./a.md`, `../b.md`, `docs/c.md`.

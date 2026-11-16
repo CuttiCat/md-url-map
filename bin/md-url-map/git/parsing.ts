@@ -3,9 +3,9 @@ import {
   InvalidRepositoryUrlError,
   MalformedRepositoryUrlError,
   UnknownGitHostError,
-} from "./errors/index.js"
-import { gitHosts } from "./constants.js"
-import type { GitHost, GitHostKind } from "./types.js"
+} from "./errors/index.ts"
+import { gitHosts } from "./constants.ts"
+import type { GitHost, GitHostKind } from "./types.ts"
 
 /**
  * Parses a git remote / npm `repository.url` into a host identity.

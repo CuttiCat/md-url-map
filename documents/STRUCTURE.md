@@ -69,26 +69,29 @@ builtins). The CLI bundle is Node-only.
   - `.markdownlint.json`
   - `.editorconfig`
   - `.gitignore`
-  - `.cursorignore`
   - `.gitattributes`
   - `.vscode/`
     - `settings.json` — shared editor settings
-    - `extensions.json` — recommended VS Code / Cursor extensions
+    - `extensions.json` — recommended VS Code extensions
   - `LICENSE.txt`
   - `README.md`
 
 ## Configuration
 
-- **tsconfig.json** — TypeScript for `lib/`, `bin/`, and `tests/`; path aliases
-  `@/*` → `./lib/*`, `@bin/*` → `./bin/*`
-- **tsconfig.build.json** — extends tsconfig, `lib/` only for production build
+- **package.json** `imports` — subpath imports `#/*` → `./lib/*` and `#bin/*` → `./bin/*`;
+  the CLI imports the library and tests import the code under test through them
+- **tsconfig.json** — TypeScript 7 for `lib/`, `bin/`, and `tests/`; `.ts` import extensions and
+  erasable syntax only, so Node.js runs the sources as is; `lib` matches the `engines.node` floor
+- **tsconfig.build.json** — extends tsconfig, `lib/` only for production build, with
+  `isolatedDeclarations`
 - **tsconfig.bin.json** — `bin/` + `lib/` for CLI typecheck
 - **tsdown.config.ts** — `lib/index.ts` → `dist/` (neutral, `.d.ts`),
   `bin/md-url-map/index.ts` → `dist/bin/md-url-map.mjs` (`platform: "node"`)
 - **package.json `bin`** — `md-url-map` → `./dist/bin/md-url-map.mjs`
-- **biome.json** — lint and format
+- **biome.json** — lint and format (Markdown formatter off)
+- **pnpm-workspace.yaml** — pnpm dependency permissions; tsdown agent skills are denied
 - **.markdownlint.json** — Markdown line length **100** (MD013); see
   [STYLE_GUIDE.md](STYLE_GUIDE.md#markdown)
 - **.vscode/settings.json** — shared editor settings
-- **.vscode/extensions.json** — Biome + markdownlint recommendations
+- **.vscode/extensions.json** — Biome, markdownlint and TypeScript 7 recommendations
 - **gitflic-ci.yaml** — lint → test/build → publish on git tag

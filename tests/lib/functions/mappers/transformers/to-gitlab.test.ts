@@ -1,6 +1,6 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { toGitLab } from "@/functions/mappers/transformers/to-gitlab.js"
+import { toGitLab } from "#/functions/mappers/transformers/to-gitlab.ts"
 
 test("toGitLab builds a path-style blob URL", () => {
   assert.strictEqual(

@@ -1,5 +1,5 @@
 import { parse, postprocess, preprocess } from "micromark"
-import type { HrefMapper, HrefType } from "../types.js"
+import type { HrefMapper, HrefType } from "../types.ts"
 
 /**
  * Maps every Markdown destination through `mapHref`.

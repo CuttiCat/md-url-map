@@ -1,6 +1,6 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { UnknownGitHostError } from "@bin/md-url-map/git/errors/UnknownGitHostError.js"
+import { UnknownGitHostError } from "#bin/md-url-map/git/errors/UnknownGitHostError.ts"
 
 test("fromHost names the host", () => {
   const error = UnknownGitHostError.fromHost("example.com")

@@ -1,6 +1,6 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { MalformedRepositoryUrlError } from "@bin/md-url-map/git/errors/MalformedRepositoryUrlError.js"
+import { MalformedRepositoryUrlError } from "#bin/md-url-map/git/errors/MalformedRepositoryUrlError.ts"
 
 test("gitflic names the expected path layout", () => {
   const error = MalformedRepositoryUrlError.gitflic("/project/o")

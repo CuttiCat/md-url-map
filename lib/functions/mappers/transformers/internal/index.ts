@@ -1,1 +1,1 @@
-export * from "./repo-href.js"
+export * from "./repo-href.ts"

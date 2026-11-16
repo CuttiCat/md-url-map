@@ -1,6 +1,6 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { isRelative, map, toBase, toGitFlic, when } from "@/index.js"
+import { isRelative, map, toBase, toGitFlic, when } from "#/index.ts"
 
 test("the public barrel exports toBase", () => {
   const output = map(

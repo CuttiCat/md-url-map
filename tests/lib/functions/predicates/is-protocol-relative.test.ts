@@ -1,6 +1,6 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { isProtocolRelative } from "@/functions/predicates/is-protocol-relative.js"
+import { isProtocolRelative } from "#/functions/predicates/is-protocol-relative.ts"
 
 test("isProtocolRelative accepts //host hrefs", () => {
   assert.strictEqual(isProtocolRelative("//cdn.example/x"), true)

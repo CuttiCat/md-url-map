@@ -8,8 +8,8 @@ import {
   pathFromGitRoot,
   repositoryUrlFromPackage,
   type GitHostKind,
-} from "../git/index.js"
-import { mapGit } from "../mapping.js"
+} from "../git/index.ts"
+import { mapGit } from "../mapping.ts"
 
 /** CLI options for `md-url-map pack`. */
 export type PackOptions = {

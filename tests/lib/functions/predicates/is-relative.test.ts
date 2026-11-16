@@ -1,6 +1,6 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { isRelative } from "@/functions/predicates/is-relative.js"
+import { isRelative } from "#/functions/predicates/is-relative.ts"
 
 test("isRelative accepts file-relative paths", () => {
   assert.strictEqual(isRelative("./documents/STRUCTURE.md"), true)

@@ -1,6 +1,6 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { defaultGithubOrigin, toGitHub } from "@/functions/mappers/transformers/to-github.js"
+import { defaultGithubOrigin, toGitHub } from "#/functions/mappers/transformers/to-github.ts"
 
 test("toGitHub builds a path-style blob URL", () => {
   assert.strictEqual(

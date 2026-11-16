@@ -4,8 +4,8 @@ import {
   InvalidRepositoryUrlError,
   MalformedRepositoryUrlError,
   UnknownGitHostError,
-} from "@bin/md-url-map/git/errors/index.js"
-import { parseRepositoryUrl } from "@bin/md-url-map/git/parsing.js"
+} from "#bin/md-url-map/git/errors/index.ts"
+import { parseRepositoryUrl } from "#bin/md-url-map/git/parsing.ts"
 
 test("parseRepositoryUrl reads a GitFlic https remote", () => {
   assert.deepStrictEqual(

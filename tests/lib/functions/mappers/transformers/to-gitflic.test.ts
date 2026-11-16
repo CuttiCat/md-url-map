@@ -1,9 +1,9 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { map } from "@/functions/map.js"
-import { toGitFlic } from "@/functions/mappers/transformers/to-gitflic.js"
-import { when } from "@/functions/mappers/when.js"
-import { isRelative } from "@/functions/predicates/is-relative.js"
+import { map } from "#/functions/map.ts"
+import { toGitFlic } from "#/functions/mappers/transformers/to-gitflic.ts"
+import { when } from "#/functions/mappers/when.ts"
+import { isRelative } from "#/functions/predicates/is-relative.ts"
 
 test("map(md, when(isRelative, toGitFlic)) rewrites relative docs and keeps hash and https", () => {
   const markdown = [

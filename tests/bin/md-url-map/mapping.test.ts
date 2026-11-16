@@ -1,6 +1,6 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { createGitMapper, mapBase, mapGit } from "@bin/md-url-map/mapping.js"
+import { createGitMapper, mapBase, mapGit } from "#bin/md-url-map/mapping.ts"
 
 test("mapBase rewrites relative destinations and leaves hash and https", () => {
   const output = mapBase(

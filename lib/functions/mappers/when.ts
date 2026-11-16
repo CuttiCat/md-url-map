@@ -1,4 +1,4 @@
-import type { HrefMapper, HrefPredicate } from "@/types.js"
+import type { HrefMapper, HrefPredicate } from "#/types.ts"
 
 /**
  * Runs `mapper` when `predicate` is true; otherwise returns the href unchanged.

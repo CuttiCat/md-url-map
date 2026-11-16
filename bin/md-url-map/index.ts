@@ -2,9 +2,9 @@
 
 import { Command, CommanderError, Option } from "commander"
 import type { FullyUndefinable } from "@cutticat/types"
-import { map, type MapOptions } from "./commands/map.js"
-import { pack, type PackOptions } from "./commands/pack.js"
-import { gitHosts } from "./git/index.js"
+import { map, type MapOptions } from "./commands/map.ts"
+import { pack, type PackOptions } from "./commands/pack.ts"
+import { gitHosts } from "./git/index.ts"
 
 // Types
 

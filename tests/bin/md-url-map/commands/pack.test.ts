@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises"
 import path from "node:path"
 import { test } from "node:test"
 import { createFileTree, withTempDir } from "@cutticat/fs-extras"
-import { pack } from "@bin/md-url-map/commands/pack.js"
+import { pack } from "#bin/md-url-map/commands/pack.ts"
 
 test("pack rewrites README.md from package.json repository", async () => {
   await withTempDir(async root => {

@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises"
 import path from "node:path"
 import { test } from "node:test"
 import { createFileTree, withTempDir } from "@cutticat/fs-extras"
-import { map } from "@bin/md-url-map/commands/map.js"
+import { map } from "#bin/md-url-map/commands/map.ts"
 
 test("map writes --output and infers --file from the git root", async () => {
   await withTempDir(async root => {

@@ -2,7 +2,7 @@ import assert from "node:assert"
 import path from "node:path"
 import { test } from "node:test"
 import { createFileTree, withTempDir } from "@cutticat/fs-extras"
-import { pathFromGitRoot } from "@bin/md-url-map/git/root.js"
+import { pathFromGitRoot } from "#bin/md-url-map/git/root.ts"
 
 test("pathFromGitRoot returns a path from the git root", async () => {
   await withTempDir(async root => {

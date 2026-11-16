@@ -8,8 +8,8 @@ import {
   UnknownGitHostError,
   type GitHost,
   type GitHostKind,
-} from "../git/index.js"
-import { mapBase, mapGit } from "../mapping.js"
+} from "../git/index.ts"
+import { mapBase, mapGit } from "../mapping.ts"
 
 /** CLI options for `md-url-map map`. */
 export type MapOptions = FullyUndefinable<{

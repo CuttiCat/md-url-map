@@ -1,6 +1,6 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { isHash } from "@/functions/predicates/is-hash.js"
+import { isHash } from "#/functions/predicates/is-hash.ts"
 
 test("isHash accepts hash-only destinations", () => {
   assert.strictEqual(isHash("#overview"), true)

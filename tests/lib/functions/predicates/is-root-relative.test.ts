@@ -1,6 +1,6 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { isRootRelative } from "@/functions/predicates/is-root-relative.js"
+import { isRootRelative } from "#/functions/predicates/is-root-relative.ts"
 
 test("isRootRelative accepts /path hrefs", () => {
   assert.strictEqual(isRootRelative("/absolute.md"), true)

@@ -1,6 +1,6 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { repositoryUrlFromPackage } from "@bin/md-url-map/git/package.js"
+import { repositoryUrlFromPackage } from "#bin/md-url-map/git/package.ts"
 
 test("repositoryUrlFromPackage reads a string or { url }", () => {
   assert.strictEqual(

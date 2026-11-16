@@ -1,6 +1,6 @@
 import type { FullyUndefinable } from "@cutticat/types"
-import type { HrefMapper } from "@/types.js"
-import { encodeRepoPath, resolveRepoHref } from "./internal/index.js"
+import type { HrefMapper } from "#/types.ts"
+import { encodeRepoPath, resolveRepoHref } from "./internal/index.ts"
 
 /** Options for {@link toGitHub}. */
 export type ToGitHubOptions = {

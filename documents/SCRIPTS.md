@@ -16,8 +16,8 @@ Scripts for developing, building, and checking code quality in a `@cutticat/*` l
 
 ## Requirements
 
-- **Node.js**: >= 22.18.0
-- **pnpm**: >= 10.17.0
+- **Node.js**: >= 24.14.0
+- **pnpm**: >= 12.21.0
 
 ## Build
 
@@ -28,10 +28,12 @@ pnpm run build
 ```
 
 **Description**: Type-checks TypeScript and builds the library and CLI via tsdown
-**Command**: `tsc --noEmit -p ./tsconfig.build.json && tsc --noEmit -p ./tsconfig.bin.json &&
-tsdown`
+**Command**: `tsc -p ./tsconfig.build.json && tsc -p ./tsconfig.bin.json && tsdown`
 **Output**: Files in `dist/` (`index.js`, `index.d.ts`, source maps) and
-`dist/bin/md-url-map.mjs`
+`dist/bin/md-url-map.mjs`. tsdown clears the output before each build, so there is no separate
+`clean` script.
+**Types**: `tsconfig.build.json` enables `isolatedDeclarations`, so every export needs an explicit
+type and tsdown emits `.d.ts` with oxc.
 
 ### `md-url-map`
 
@@ -39,21 +41,20 @@ tsdown`
 pnpm run md-url-map map README.md --host gitflic --owner cutticat-npm --project uuids
 ```
 
-**Description**: Runs the CLI from source (development)
-**Command**: `tsx --tsconfig ./tsconfig.bin.json ./bin/md-url-map/index.ts`
+**Description**: Runs the CLI from source (development) on Node.js native type stripping
+**Command**: `node ./bin/md-url-map/index.ts`
 
 `prepack` runs `md-url-map pack`. `postpack` restores `README.md`.
 
-### `clean`
-
-```bash
-pnpm run clean
-```
-
-**Description**: Removes build artifacts  
-**Command**: `rimraf ./dist`
+Commit README edits before packing: `postpack` restores the file from git and drops uncommitted
+changes. `pnpm pack --dry-run` runs `prepack` but not `postpack` and leaves the rewritten links
+in the working tree.
 
 ## Testing
+
+Tests run on Node.js native type stripping, without a loader. They import the code under test
+through subpath imports, which `package.json` maps: `#/*` → `./lib/*` (`#/index.ts`) and
+`#bin/*` → `./bin/*` (`#bin/md-url-map/mapping.ts`).
 
 ### `test`
 
@@ -62,7 +63,7 @@ pnpm run test
 ```
 
 **Description**: Runs tests  
-**Command**: `tsx --test "./tests/**/*.test.ts"`
+**Command**: `node --test "./tests/**/*.test.ts"`
 
 ### `test:watch`
 
@@ -71,7 +72,7 @@ pnpm run test:watch
 ```
 
 **Description**: Runs tests in watch mode  
-**Command**: `tsx --test --watch "./tests/**/*.test.ts"`
+**Command**: `node --test --watch "./tests/**/*.test.ts"`
 
 ### `test:coverage`
 
@@ -80,11 +81,12 @@ pnpm run test:coverage
 ```
 
 **Description**: Runs tests with coverage report  
-**Command**: `tsx --test --experimental-test-coverage "./tests/**/*.test.ts"`
+**Command**: `node --test --experimental-test-coverage "./tests/**/*.test.ts"`
 
 ## Linting and formatting
 
-Uses [Biome](https://biomejs.dev/) for style checks and formatting.
+Uses [Biome](https://biomejs.dev/) for style checks and formatting. Biome's Markdown formatter is
+off: markdownlint (`.markdownlint.json`) owns Markdown.
 
 ### `lint`
 
