@@ -19,6 +19,10 @@ export class InvalidRepositoryUrlError extends Error {
     return new InvalidRepositoryUrlError(`Invalid repository URL: ${url}`, options)
   }
 
+  // Fields
+
+  override name = "InvalidRepositoryUrlError"
+
   // Constructor
 
   /**
@@ -27,6 +31,5 @@ export class InvalidRepositoryUrlError extends Error {
    */
   constructor(message: string, options?: Readonly<ErrorOptions>) {
     super(message, options)
-    this.name = InvalidRepositoryUrlError.name
   }
 }

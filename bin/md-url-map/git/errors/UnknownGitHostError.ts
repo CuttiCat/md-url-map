@@ -19,6 +19,10 @@ export class UnknownGitHostError extends Error {
     return new UnknownGitHostError(`Unknown git host: ${host}`, options)
   }
 
+  // Fields
+
+  override name = "UnknownGitHostError"
+
   // Constructor
 
   /**
@@ -27,6 +31,5 @@ export class UnknownGitHostError extends Error {
    */
   constructor(message: string, options?: Readonly<ErrorOptions>) {
     super(message, options)
-    this.name = UnknownGitHostError.name
   }
 }

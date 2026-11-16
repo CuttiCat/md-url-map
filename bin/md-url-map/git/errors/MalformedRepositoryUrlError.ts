@@ -39,6 +39,10 @@ export class MalformedRepositoryUrlError extends Error {
     )
   }
 
+  // Fields
+
+  override name = "MalformedRepositoryUrlError"
+
   // Constructor
 
   /**
@@ -47,6 +51,5 @@ export class MalformedRepositoryUrlError extends Error {
    */
   constructor(message: string, options?: Readonly<ErrorOptions>) {
     super(message, options)
-    this.name = MalformedRepositoryUrlError.name
   }
 }
