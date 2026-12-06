@@ -40,7 +40,8 @@
     "md-url-map": "node ./bin/md-url-map/index.ts",
     "test": "tsc && node --test \"./tests/**/*.test.ts\"",
     "test:watch": "node --test --watch \"./tests/**/*.test.ts\"",
-    "test:coverage": "node --test --experimental-test-coverage \"./tests/**/*.test.ts\""
+    "test:coverage": "node --test --experimental-test-coverage \"./tests/**/*.test.ts\"",
+    "prepare": "husky"
   },
   "dependencies": {
     "@cutticat/fs-extras": "^3.0.1",
@@ -52,6 +53,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.7",
     "@types/node": "^24.19.2",
+    "husky": "^9.1.7",
     "tsdown": "0.23.7",
     "typescript": "^7.0.2"
   },
