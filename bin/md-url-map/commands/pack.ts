@@ -65,7 +65,7 @@ export async function pack(options: Readonly<PackOptions>): Promise<PackResult> 
   if (repoUrl == null) throw new Error(`${pkgPath} has no repository URL`)
 
   let target = parseRepositoryUrl(repoUrl, options.host)
-  const origin = trim(options.origin, true)
+  const origin = trim(options.origin)
   if (origin != null) target = { ...target, origin }
 
   const source = await readReadme(readmePath)

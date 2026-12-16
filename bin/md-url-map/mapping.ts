@@ -84,7 +84,7 @@ export function createGitMapper(target: Readonly<GitHost>, ref: string, file: st
   }
 
   function originOption(origin: string | undefined): { origin: string } | Record<string, never> {
-    const next = trim(origin, true)
+    const next = trim(origin)
     return next == null ? {} : { origin: next }
   }
 }

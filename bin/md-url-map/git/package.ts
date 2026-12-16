@@ -15,11 +15,11 @@ export function repositoryUrlFromPackage(json: unknown): string | undefined {
 
   switch (typeof repository) {
     case "string":
-      return trim(repository, true)
+      return trim(repository)
 
     case "object": {
       if (repository == null || !("url" in repository)) return undefined
-      return typeof repository.url === "string" ? trim(repository.url, true) : undefined
+      return typeof repository.url === "string" ? trim(repository.url) : undefined
     }
 
     default:

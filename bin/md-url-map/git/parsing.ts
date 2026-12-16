@@ -43,7 +43,7 @@ export function parseRepositoryUrl(raw: string, hostOverride?: GitHostKind): Git
 }
 
 function normalizeGitUrl(raw: string): URL {
-  let value = trim(raw)
+  let value = trim(raw) ?? ""
   if (value.startsWith("git+")) value = value.slice("git+".length)
 
   const [, host, repoPath] = /^git@([^:]+):(.+)$/.exec(value) ?? []
