@@ -1,5 +1,6 @@
 import { trim } from "@cutticat/text"
 import {
+  type HrefMapper,
   isRelative,
   map,
   toBase,
@@ -7,9 +8,8 @@ import {
   toGitHub,
   toGitLab,
   when,
-  type HrefMapper,
 } from "#/index.ts"
-import { UnknownGitHostError, type GitHost } from "./git/index.ts"
+import { type GitHost, UnknownGitHostError } from "./git/index.ts"
 
 /**
  * Rewrites relative Markdown destinations against a document URL.

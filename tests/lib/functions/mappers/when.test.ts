@@ -1,4 +1,4 @@
-import assert from "node:assert"
+import assert from "node:assert/strict"
 import { test } from "node:test"
 import { when } from "#/functions/mappers/when.ts"
 import { isHash } from "#/functions/predicates/is-hash.ts"

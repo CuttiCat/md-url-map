@@ -5,10 +5,10 @@ import { canAccess, readJsonFile } from "@cutticat/fs-extras"
 import { trim } from "@cutticat/text"
 import type { FullyUndefinable } from "@cutticat/types"
 import {
+  type GitHostKind,
   parseRepositoryUrl,
   pathFromGitRoot,
   repositoryUrlFromPackage,
-  type GitHostKind,
 } from "../git/index.ts"
 import { mapGit } from "../mapping.ts"
 import { readmeBackupPath, resolveReadmePath } from "../readme.ts"

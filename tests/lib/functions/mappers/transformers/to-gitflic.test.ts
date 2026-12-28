@@ -1,4 +1,4 @@
-import assert from "node:assert"
+import assert from "node:assert/strict"
 import { test } from "node:test"
 import { map } from "#/functions/map.ts"
 import { toGitFlic } from "#/functions/mappers/transformers/to-gitflic.ts"

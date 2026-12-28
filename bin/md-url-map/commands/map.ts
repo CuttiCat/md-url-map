@@ -4,10 +4,10 @@ import { stdin } from "node:process"
 import { text } from "node:stream/consumers"
 import type { FullyUndefinable } from "@cutticat/types"
 import {
-  pathFromGitRoot,
-  UnknownGitHostError,
   type GitHost,
   type GitHostKind,
+  pathFromGitRoot,
+  UnknownGitHostError,
 } from "../git/index.ts"
 import { mapBase, mapGit } from "../mapping.ts"
 

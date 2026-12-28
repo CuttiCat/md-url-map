@@ -92,7 +92,8 @@ builtins). The CLI bundle is Node-only.
 - **tsdown.config.ts** — `lib/index.ts` → `dist/` (neutral, `.d.ts`),
   `bin/md-url-map/index.ts` → `dist/bin/md-url-map.mjs` (`platform: "node"`)
 - **package.json `bin`** — `md-url-map` → `./dist/bin/md-url-map.mjs`
-- **biome.json** — lint and format (Markdown formatter off)
+- **biome.json** — lint, format and import order (Markdown formatter off); the rules it
+  enforces are listed in [STYLE_GUIDE.md](STYLE_GUIDE.md#checked-by-tools)
 - **pnpm-workspace.yaml** — pnpm dependency permissions; tsdown agent skills are denied
 - **.markdownlint.json** — Markdown line length **100** (MD013); see
   [STYLE_GUIDE.md](STYLE_GUIDE.md#markdown)
